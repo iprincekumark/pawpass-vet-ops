@@ -8,9 +8,10 @@ Built for the **Build with Google Gemini Hackathon** (Track: *Open Innovation �
 
 ## Quick Links
 
-* **Live Prototype:** [https://pawpass-vet-ops-212080478540.us-central1.run.app/](https://pawpass-vet-ops-212080478540.us-central1.run.app/)
-* **Demo Video (2 min):** *To be added after recording*
-* **Build Journey Post:** *To be added after publishing*
+- **Live Prototype:** [https://pawpass-vet-ops-212080478540.us-central1.run.app/](https://pawpass-vet-ops-212080478540.us-central1.run.app/)
+- **Demo Video (2 min):** [https://youtu.be/2Xh-b3DY7XU](https://youtu.be/2Xh-b3DY7XU)
+- **GitHub Repository:** [https://github.com/iprincekumark/pawpass-vet-ops](https://github.com/iprincekumark/pawpass-vet-ops)
+- **Build Journey Post:** https://x.com/iprincekumark/status/2129501219840503966?a=wNVsRx83-dVTh2gCazk&s=20
 
 ---
 
@@ -30,27 +31,27 @@ Veterinary clinics operate in fast-paced, noisy environments where clinicians ra
 
 ### 1. Strict Confirmation Gates (Two-Phase Commit)
 Clinical record integrity is enforced at the backend state-machine level rather than relying on prompt instructions alone:
-* **Stage First (`DRAFT`):** Voice requests invoke `stage_clinical_record`, which creates a staged draft and runs automated safety guardrails for **documented drug allergies**, **species-specific dosage ranges**, and **14-day duplicate vaccinations**.
-* **Explicit Clinician Sign-Off (`COMMITTED`):** Permanent medical records remain untouched until the clinician explicitly confirms by voice (*"Confirm commit"*) or selects **Approve & Lock** using a server-issued `confirmationToken`.
-* **Immutable Audit Trail:** Every patient lookup, staged draft, safety warning, barge-in edit, cancellation, and final commit is recorded with timestamps and actor attribution.
+- **Stage First (`DRAFT`):** Voice requests invoke `stage_clinical_record`, which creates a staged draft and runs automated safety guardrails for **documented drug allergies**, **species-specific dosage ranges**, and **14-day duplicate vaccinations**.
+- **Explicit Clinician Sign-Off (`COMMITTED`):** Permanent medical records remain untouched until the clinician explicitly confirms by voice (*"Confirm commit"*) or selects **Approve & Lock** using a server-issued `confirmationToken`. Unverified or mismatched commits are rejected server-side (`HTTP 400`).
+- **Immutable Audit Trail:** Every patient lookup, staged draft, safety warning, barge-in edit, cancellation, and final commit is recorded with timestamps and actor attribution.
 
 ### 2. Noisy-Clinic Voice Barge-In
 Instead of turn-based speech-to-text, PawPass streams bidirectional audio directly through the **Vertex AI Gemini Multimodal Live API** (`gemini-live-2.5-flash-native-audio`):
-* Captures **16 kHz PCM** microphone input through a custom `AudioWorklet` with browser Acoustic Echo Cancellation (AEC) and noise suppression enabled.
-* Plays **24 kHz PCM** voice responses through a cancellable audio playback queue.
-* When a clinician interrupts mid-sentence to adjust a dosage or add an exam note, the client detects the `interrupted` event, flushes speaker playback immediately, and updates the staged `DRAFT` via `update_staged_draft` without restarting the visit.
+- Captures **16 kHz PCM** microphone input through a custom `AudioWorklet` with browser Acoustic Echo Cancellation (AEC) and noise suppression enabled.
+- Plays **24 kHz PCM** voice responses through a cancellable audio playback queue.
+- When a clinician interrupts mid-sentence to adjust a dosage or add an exam note, the client detects the `interrupted` event, flushes speaker playback immediately, and updates the staged `DRAFT` via `update_staged_draft` without restarting the visit.
 
 ### 3. Quantified Clinic Time Savings
-The **Operations Telemetry Bar** times each encounter from start to commit and benchmarks it against a **4m 30s (270-second)** manual clinic workflow baseline (card lookup, paper booklet entry, EMR typing, and reminder scheduling). It reports:
-* Active encounter duration versus the manual clinic baseline
-* Average time saved per visit and percentage reduction (~85% faster in typical ~40-second voice visits)
-* Projected daily hours reclaimed per veterinarian (based on 25 outpatient visits per day)
-* Live count of barge-in interruptions handled
+The **Operations Telemetry Bar** times each encounter from start to commit and benchmarks it against a **4m 30s (270-second)** manual clinic workflow baseline (card lookup, paper booklet entry, EMR typing, and reminder scheduling). Verified live runs demonstrate:
+- **37s–49s live voice encounters** (averaging **~42s** across visits vs. **4m 30s** manual baseline)
+- **84%–86% time reduction** (~3m 48s saved per visit)
+- **~1.58–1.61 hours reclaimed per veterinarian per day** (based on 25 outpatient visits/day)
+- **Real-time barge-in tracking** with zero-lag playback flush and live draft patching
 
 ### 4. Vaccine-Verified Parent Pet Passport
 Switching to the **Parent Pet Passport** tab demonstrates the downstream ecosystem value:
-* Displays each pet's QR Digital ID, temperament tags, and clinic-verified medical history.
-* Enforces a **Vaccine-Verified Safety Gate**, keeping nearby playdate discovery (within an anonymized 2–3 km neighborhood zone) locked until a clinic commits an up-to-date vaccination record.
+- Displays each pet's QR Digital ID, temperament tags, and clinic-verified medical history.
+- Enforces a **Vaccine-Verified Safety Gate**, keeping nearby playdate discovery (within an anonymized 2–3 km neighborhood zone) locked until a clinic commits an up-to-date vaccination record.
 
 ---
 
@@ -150,9 +151,9 @@ pawpass-vet-ops/
 ## Local Setup & Cloud Run Deployment
 
 ### Prerequisites
-* Node.js 20 or higher
-* A Google Cloud project with the **Vertex AI API** (`aiplatform.googleapis.com`) enabled
-* Google Cloud CLI (`gcloud`) authenticated with Application Default Credentials
+- Node.js 20 or higher
+- A Google Cloud project with the **Vertex AI API** (`aiplatform.googleapis.com`) enabled
+- Google Cloud CLI (`gcloud`) authenticated with Application Default Credentials
 
 ### Running Locally
 1. **Clone the repository and configure environment variables:**
@@ -200,6 +201,6 @@ Thank you to the **Google Cloud**, **YourStory**, and **Hack2skill** teams for h
 
 If you have any questions, suggestions, or feedback regarding this project, please feel free to reach out or open an issue on this repository.
 
-**Warm regards,**
-**Prince Kanoujiya**
+**Warm regards,**  
+**Prince Kanoujiya**  
 GitHub: [@iprincekumark](https://github.com/iprincekumark)
